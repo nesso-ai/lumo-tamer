@@ -9,3 +9,5 @@ secrets/
 browser-data/
 coverage/
 *.pid
+customized/.profile/
+customized/tools/go/
