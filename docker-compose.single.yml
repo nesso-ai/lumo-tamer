@@ -1,0 +1,26 @@
+services:
+
+  tamer:
+    # Or build locally with `docker compose build tamer`
+    build: .
+    container_name: lumo-tamer
+    ports:
+      - "3003:3003"
+    volumes:
+      # NOTE: config.yaml must exist before first run (touch config.yaml).
+      # Docker creates a directory if the file doesn't exist, causing errors.
+      - ./config.yaml:/app/config.yaml
+      - ./sessions:/app/sessions
+    secrets:
+      - lumo-vault-key
+    environment:
+      - NODE_ENV=production
+    restart: unless-stopped
+
+secrets:
+  # WARNING: use Docker Swarm or another secrets management tool for production environments
+  lumo-vault-key:
+    file: ./secrets/lumo-vault-key
+
+volumes:
+  open-webui-data:
